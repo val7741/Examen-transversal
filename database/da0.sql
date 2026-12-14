@@ -49,3 +49,33 @@ CREATE TABLE CITA (
     CONSTRAINT fk_cita_estado   FOREIGN KEY (id_estado)   REFERENCES ESTADO_CITA(id_estado),
     CONSTRAINT chk_cita_montos  CHECK (abono <= valor_total)
 );
+
+
+CREATE OR REPLACE TRIGGER trg_cita_calculo_pago
+BEFORE INSERT OR UPDATE OF valor_total, abono ON CITA
+FOR EACH ROW
+BEGIN
+    :NEW.saldo_pendiente := :NEW.valor_total - :NEW.abono;
+
+    IF :NEW.saldo_pendiente <= 0 THEN
+        :NEW.saldo_pendiente := 0;
+        :NEW.pagado_total := 'SI';
+    ELSE
+        :NEW.pagado_total := 'NO';
+    END IF;
+END;
+/
+
+
+INSERT INTO TIPO_SERVICIO (nombre_servicio, precio_base, duracion_min) VALUES ('Soft Gel', 22000, 90);
+INSERT INTO TIPO_SERVICIO (nombre_servicio, precio_base, duracion_min) VALUES ('Permanente', 16000, 60);
+INSERT INTO TIPO_SERVICIO (nombre_servicio, precio_base, duracion_min) VALUES ('Nivelación Rubber', 19000, 75);
+
+
+INSERT INTO ESTADO_CITA (nombre_estado, orden_flujo) VALUES ('Agendada', 1);
+INSERT INTO ESTADO_CITA (nombre_estado, orden_flujo) VALUES ('Confirmada', 2);
+INSERT INTO ESTADO_CITA (nombre_estado, orden_flujo) VALUES ('En atención', 3);
+INSERT INTO ESTADO_CITA (nombre_estado, orden_flujo) VALUES ('Completada', 4);
+INSERT INTO ESTADO_CITA (nombre_estado, orden_flujo) VALUES ('Cancelada', 5);
+
+COMMIT;
