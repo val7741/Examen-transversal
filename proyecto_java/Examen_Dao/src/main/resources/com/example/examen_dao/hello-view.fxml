@@ -1,106 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.examen_dao.HelloController"
-            prefWidth="1120.0" prefHeight="720.0"
-            style="-fx-background-color: #fdf6f8;">
-
-    <top>
-        <VBox spacing="4.0" style="-fx-background-color: #c2185b; -fx-padding: 16 24;">
-            <Label text="Sistema de Agendamiento - Estudio de Manicura"
-                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" />
-            <Label text="Gestión de reservas, abonos, saldos pendientes y clientas"
-                   style="-fx-text-fill: #fce4ec; -fx-font-size: 13px;" />
-        </VBox>
-    </top>
-
-    <center>
-        <TabPane tabClosingPolicy="UNAVAILABLE">
-            <!-- PESTAÑA 1: GESTIÓN DE CITAS -->
-            <Tab text="Gestión de Citas">
-                <SplitPane dividerPositions="0.38" style="-fx-background-color: transparent;">
-                    <!-- Formulario de Cita -->
-                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
-                        <VBox spacing="12.0">
+<VBox prefHeight="600.0" prefWidth="1020.0" spacing="10.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.examen_dao.HelloController">
+    <padding>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+    </padding>
+    <children>
+        <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <tabs>
+                <Tab text="Clientas">
+                    <content>
+                        <VBox spacing="10.0">
                             <padding>
-                                <Insets top="16" right="16" bottom="16" left="16" />
+                                <Insets top="10.0"/>
                             </padding>
-
-                            <Label text="Datos de la Reserva"
-                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #880e4f;" />
-
-                            <GridPane hgap="10.0" vgap="10.0">
-                                <columnConstraints>
-                                    <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
-                                    <ColumnConstraints hgrow="ALWAYS" />
-                                </columnConstraints>
-
-                                <Label text="Código Cita:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
-                                <TextField fx:id="txtCodigoCita" promptText="Ej: CIT-001"
-                                           GridPane.rowIndex="0" GridPane.columnIndex="1" />
-
-                                <Label text="Clienta:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
-                                <ComboBox fx:id="cmbClienta" maxWidth="Infinity" promptText="Seleccione clienta"
-                                          GridPane.rowIndex="1" GridPane.columnIndex="1" />
-
-                                <Label text="Servicio:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
-                                <ComboBox fx:id="cmbServicio" maxWidth="Infinity" promptText="Seleccione servicio"
-                                          GridPane.rowIndex="2" GridPane.columnIndex="1" />
-
-                                <Label text="Estado:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
-                                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" promptText="Seleccione estado"
-                                          GridPane.rowIndex="3" GridPane.columnIndex="1" />
-
-                                <Label text="Fecha:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
-                                <DatePicker fx:id="dpFecha" maxWidth="Infinity"
-                                            GridPane.rowIndex="4" GridPane.columnIndex="1" />
-
-                                <Label text="Hora Disponible:" GridPane.rowIndex="5" GridPane.columnIndex="0" />
-                                <ComboBox fx:id="cmbHora" maxWidth="Infinity" promptText="Seleccione fecha primero"
-                                          GridPane.rowIndex="5" GridPane.columnIndex="1" />
-
-                                <Label text="Valor Decoración:" GridPane.rowIndex="6" GridPane.columnIndex="0" />
-                                <TextField fx:id="txtDecoracion" text="0"
-                                           GridPane.rowIndex="6" GridPane.columnIndex="1" />
-
-                                <Label text="Descuento (%):" GridPane.rowIndex="7" GridPane.columnIndex="0" />
-                                <TextField fx:id="txtDescuento" text="0"
-                                           GridPane.rowIndex="7" GridPane.columnIndex="1" />
-
-                                <Label text="Total a Pagar:" GridPane.rowIndex="8" GridPane.columnIndex="0"
-                                       style="-fx-font-weight: bold;" />
-                                <TextField fx:id="txtTotal" editable="false"
-                                           style="-fx-background-color: #f3e5f5; -fx-font-weight: bold;"
-                                           GridPane.rowIndex="8" GridPane.columnIndex="1" />
-
-                                <Label text="Abono:" GridPane.rowIndex="9" GridPane.columnIndex="0" />
-                                <TextField fx:id="txtAbono" text="0"
-                                           GridPane.rowIndex="9" GridPane.columnIndex="1" />
-
-                                <Label text="Saldo Pendiente:" GridPane.rowIndex="10" GridPane.columnIndex="0"
-                                       style="-fx-font-weight: bold;" />
-                                <TextField fx:id="txtSaldo" editable="false"
-                                           style="-fx-background-color: #fce4ec; -fx-font-weight: bold;"
-                                           GridPane.rowIndex="10" GridPane.columnIndex="1" />
-
-                                <Label text="Observaciones:" GridPane.rowIndex="11" GridPane.columnIndex="0" />
-                                <TextArea fx:id="txtObservaciones" prefRowCount="2" wrapText="true"
-                                          promptText="Detalles del diseño, largo o alergias..."
-                                          GridPane.rowIndex="11" GridPane.columnIndex="1" />
-                            </GridPane>
-
-                            <HBox spacing="8.0" alignment="CENTER">
-                                <Button fx:id="btnGuardar" text="Agendar Cita" onAction="#guardarCita"
-                                        style="-fx-background-color: #c2185b; -fx-text-fill: white; -fx-font-weight: bold;" />
-                                <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizarCita"
-                                        style="-fx-background-color: #7b1fa2; -fx-text-fill: white;" />
-                                <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminarCita"
-                                        style="-fx-background-color: #d32f2f; -fx-text-fill: white;" />
-                                <Button fx:id="btnLimpiar" text="Limpiar" onAction="#limpiarFormulario" />
-                            </HBox>
+                            <children>
+                                <GridPane hgap="8.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="95.0"/>
+                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                        <ColumnConstraints minWidth="95.0"/>
+                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                    </columnConstraints>
+                                    <children>
+                                        <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                        <TextField fx:id="txtNombreClienta" promptText="Nombre completo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                        <Label text="Teléfono:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                                        <TextField fx:id="txtTelefonoClienta" promptText="+56 9 ..." GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                                        <Label text="Correo:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                        <TextField fx:id="txtCorreoClienta" promptText="correo@ejemplo.cl" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3"/>
+                                    </children>
+                                </GridPane>
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Button text="Guardar Clienta" onAction="#onGuardarClienta"/>
+                                        <Button text="Editar Clienta" onAction="#onEditarClienta"/>
+                                        <Button text="Eliminar Clienta" onAction="#onEliminarClienta"/>
+                                        <Button text="Limpiar" onAction="#onLimpiarClienta"/>
+                                        <Button text="Refrescar" onAction="#onRefrescarTodo"/>
+                                    </children>
+                                </HBox>
+                                <TableView fx:id="tblClientas" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colCodClienta" prefWidth="140.0" text="Código"/>
+                                        <TableColumn fx:id="colNomClienta" prefWidth="240.0" text="Nombre"/>
+                                        <TableColumn fx:id="colTelClienta" prefWidth="140.0" text="Teléfono"/>
+                                        <TableColumn fx:id="colCorClienta" prefWidth="240.0" text="Correo"/>
+                                    </columns>
+                                </TableView>
+                            </children>
                         </VBox>
+                    </content>
+                </Tab>
+
+                <Tab text="Citas">
+                    <content>
+                        <VBox spacing="10.0">
+                            <padding>
+                                <Insets top="10.0"/>
+                            </padding>
+                            <children>
+                                <GridPane hgap="8.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="125.0"/>
+                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                        <ColumnConstraints minWidth="125.0"/>
+                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                    </columnConstraints>
+                                    <children>
+                                        <Label text="Clienta:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                        <ComboBox fx:id="cmbClienta" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                        <Label text="Servicio:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                                        <ComboBox fx:id="cmbServicio" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                                        <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                        <Label text="Fecha:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                                        <DatePicker fx:id="dpFechaCita" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                                        <Label text="Hora:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                        <ComboBox fx:id="cmbHoraCita" maxWidth="Infinity" promptText="Selecciona hora" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                        <Label text="Decoración:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                                        <TextField fx:id="txtDecoracion" text="0" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+                                        <Label text="Abono:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                        <TextField fx:id="txtAbono" text="0" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                        <Label text="Observaciones:" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                                        <TextField fx:id="txtObservaciones" promptText="Opcional" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+                                    </children>
+                                </GridPane>
+                                <HBox spacing="8.0">
+                                    <children>
+                                        <Button text="Agendar Cita" onAction="#onGuardarCita"/>
+                                        <Button text="Editar Cita" onAction="#onEditarCita"/>
+                                        <Button text="Eliminar Cita" onAction="#onEliminarCita"/>
+                                        <Button text="Limpiar" onAction="#onLimpiarCita"/>
+                                        <Button text="Refrescar" onAction="#onRefrescarTodo"/>
+                                    </children>
+                                </HBox>
+                                <Label fx:id="lblResumenMontos" text="Pago total servicio: $0 | Descuento: $0 (0%) | Con descuento: $0 | Total: $0 | Saldo: $0"/>
+                                <TableView fx:id="tblCitas" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colCodCita" prefWidth="120.0" text="Código"/>
+                                        <TableColumn fx:id="colCitaClienta" prefWidth="140.0" text="Clienta"/>
+                                        <TableColumn fx:id="colCitaServicio" prefWidth="135.0" text="Servicio"/>
+                                        <TableColumn fx:id="colCitaEstado" prefWidth="95.0" text="Estado"/>
+                                        <TableColumn fx:id="colCitaFecha" prefWidth="130.0" text="Fecha/Hora"/>
+                                        <TableColumn fx:id="colCitaDescuento" prefWidth="115.0" text="Descuento"/>
+                                        <TableColumn fx:id="colCitaMotivoDesc" prefWidth="195.0" text="Motivo Descuento"/>
+                                        <TableColumn fx:id="colCitaTotal" prefWidth="85.0" text="Total"/>
+                                        <TableColumn fx:id="colCitaSaldo" prefWidth="85.0" text="Saldo"/>
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+        <Label fx:id="lblEstado" text="Listo."/>
+    </children>
+</VBox>
